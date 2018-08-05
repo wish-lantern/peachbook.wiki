@@ -11,3 +11,7 @@
 
 ## Readings
 - [MySQL Lock의 이해](http://blog.saltfactory.net/introduce-mysql-lock/)
+- [MySQL 동시성 제어](http://www.dator.co.kr/hotshin/textyle/236147)
+- [Apache James](http://toma0912.tistory.com/70)
+- [Spring based migrating to jUnit5](https://dzone.com/articles/spring-based-application-migrating-to-junit-5)
+- [Using jUnit5 with Spring Boot 2, Kotlin, Mockito](https://medium.com/@dSebastien/using-junit-5-with-spring-boot-2-kotlin-and-mockito-d5aea5b0c668)
