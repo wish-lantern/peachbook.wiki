@@ -16,4 +16,4 @@
 - [Spring based migrating to jUnit5](https://dzone.com/articles/spring-based-application-migrating-to-junit-5)
 - [Using jUnit5 with Spring Boot 2, Kotlin, Mockito](https://medium.com/@dSebastien/using-junit-5-with-spring-boot-2-kotlin-and-mockito-d5aea5b0c668)
 - [Baldueng - Guide to Spring Mail](http://www.baeldung.com/spring-email)
-- [determining-if-two-date-ranges-overlap(https://www.soliantconsulting.com/blog/determining-if-two-date-ranges-overlap)
+- [determining-if-two-date-ranges-overlap](https://www.soliantconsulting.com/blog/determining-if-two-date-ranges-overlap)
