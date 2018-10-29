@@ -3,8 +3,6 @@ redis lab의 레디스에는 잘붙다가 AWS로 올리면서 "ERR unknown comma
 
 어쨌든 레디스 서버측에서 CONFIG 커맨드가 지원하지 않거나, 막혀있는 등의 이유로 보임
 
-
-
 ```
 2018-10-29 13:38:15.465  WARN 3613 --- [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'enableRedisKeyspaceNotificationsInitializer' defined in class path resource [org/springframework/boot/autoconfigure/session/RedisSessionConfiguration$SpringBootRedisHttpSessionConfiguration.class]: Invocation of init method failed; nested exception is java.lang.IllegalStateException: Unable to configure Redis to keyspace notifications. See http://docs.spring.io/spring-session/docs/current/reference/html5/#api-redisoperationssessionrepository-sessiondestroyedevent
 2018-10-29 13:38:15.467  INFO 3613 --- [           main] o.s.j.e.a.AnnotationMBeanExporter        : Unregistering JMX-exposed beans on shutdown
@@ -71,4 +69,16 @@ Caused by: redis.clients.jedis.exceptions.JedisDataException: ERR unknown comman
 	at redis.clients.jedis.Jedis.configGet(Jedis.java:2630) ~[jedis-2.9.0.jar!/:na]
 	at org.springframework.data.redis.connection.jedis.JedisServerCommands.getConfig(JedisServerCommands.java:297) ~[spring-data-redis-2.0.6.RELEASE.jar!/:2.0.6.RELEASE]
 	... 30 common frames omitted
+```
+
+아래 bean 설정을 추가하여 일단은 해결(?)
+```
+@Configuration
+@Profile({"dev", "prod"})
+public class RedisConfiguration {
+    @Bean
+    public ConfigureRedisAction configureRedisAction() {
+        return ConfigureRedisAction.NO_OP;
+    }
+}
 ```
